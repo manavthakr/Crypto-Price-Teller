@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StockOS — Market Dashboard</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <nav class="sidebar">
+
+    <!-- Logo -->
+    <div class="logo">
+      <div class="logo-mark">S</div>
+      <div class="logo-text">Stock<span>OS</span></div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav">
+      <div class="nav-section">Overview</div>
+
+      <div class="nav-item active">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3"  y="3"  width="7" height="7" rx="1"/>
+          <rect x="14" y="3"  width="7" height="7" rx="1"/>
+          <rect x="3"  y="14" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        Dashboard
+      </div>
+
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+        Markets
+      </div>
+
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 3v18h18"/>
+          <path d="m19 9-5 5-4-4-3 3"/>
+        </svg>
+        Portfolio
+      </div>
+
+      <div class="nav-section" style="margin-top:8px">Analysis</div>
+
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        Screener
+      </div>
+
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+          <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+          <line x1="6"  y1="1" x2="6"  y2="4"/>
+          <line x1="10" y1="1" x2="10" y2="4"/>
+          <line x1="14" y1="1" x2="14" y2="4"/>
+        </svg>
+        Earnings
+      </div>
+
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8"  x2="12"   y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        News Feed
+      </div>
+
+      <div class="nav-section" style="margin-top:8px">Account</div>
+
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        Profile
+      </div>
+
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83
+                   M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+        </svg>
+        Settings
+      </div>
+    </div>
+
+    <!-- User Card -->
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar">AK</div>
+        <div class="user-info">
+          <div class="user-name">Arjun Kumar</div>
+          <div class="user-tier">Pro Trader</div>
+        </div>
+      </div>
+    </div>
+
+  </nav>
+  <!-- ================== END SIDEBAR =================== -->
+
+
+  <!-- ===================== MAIN ======================= -->
+  <div class="main">
+
+    <!-- MARQUEE TICKER BAR -->
+    <div class="marquee-bar">
+      <div class="marquee-label">
+        <div class="live-dot"></div>
+        LIVE
+      </div>
+      <!-- Items injected by app.js → buildMarquee() -->
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="page-title">Market Dashboard</div>
+        <!-- Date updated by app.js → refreshDateLine() -->
+        <div class="page-sub" id="dateLine">Loading market data...</div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="market-status">
+          <div class="live-dot"></div>
+          NYSE Open
+        </div>
+
+        <!-- CMD+K search trigger -->
+        <div class="search-pill" id="openSearch">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <span class="search-text">Search symbols...</span>
+          <span class="kbd">⌘K</span>
+        </div>
+
+        <button class="btn btn-green">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5"  x2="12" y2="19"/>
+            <line x1="5"  y1="12" x2="19" y2="12"/>
+          </svg>
+          New Order
+        </button>
+      </div>
+    </div>
+
+    <!-- ============ BENTO GRID ============ -->
+    <div class="dashboard">
+
+      <!-- MAIN CHART (spans 3 cols × 2 rows) -->
+      <div class="card span3" style="grid-row: span 2">
+        <div class="card-header">
+          <div class="card-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+            Price Chart
+            <span class="badge">LIVE</span>
+          </div>
+
+          <!-- Time range selector — handled by app.js -->
+          <div class="time-tabs" id="timeTabs">
+            <div class="time-tab"        data-r="1D">1D</div>
+            <div class="time-tab active" data-r="1W">1W</div>
+            <div class="time-tab"        data-r="1M">1M</div>
+            <div class="time-tab"        data-r="1Y">1Y</div>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <!-- Symbol header row -->
+          <div class="chart-symbol-row">
+            <div>
+              <div class="chart-symbol" id="chartSym">AAPL</div>
+              <div id="chartSymDesc" style="font-size:11px;color:var(--muted);margin-top:2px">Apple Inc. · NASDAQ</div>
+            </div>
+
+            <div style="display:flex;align-items:baseline;gap:12px">
+              <div class="chart-price"     id="chartPrice">$182.52</div>
+              <div class="chart-chg-badge up" id="chartChg">+1.24%</div>
+            </div>
+
+            <div style="margin-left:auto;display:flex;gap:8px">
+              <div style="font-size:10px;color:var(--muted);display:flex;flex-direction:column;gap:2px">
+                <span>H: <span style="color:var(--green);font-family:'DM Mono',monospace;font-size:10px" id="chartH">$184.20</span></span>
+                <span>L: <span style="color:var(--red);font-family:'DM Mono',monospace;font-size:10px"   id="chartL">$179.80</span></span>
+              </div>
+              <div style="font-size:10px;color:var(--muted);display:flex;flex-direction:column;gap:2px">
+                <span>Vol: <span style="color:var(--text);font-family:'DM Mono',monospace;font-size:10px" id="chartVol">42.3M</span></span>
+                <span>Mkt Cap: <span style="color:var(--text);font-family:'DM Mono',monospace;font-size:10px">$2.84T</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SVG chart injected by app.js → buildChart() -->
+          <div id="mainChart" style="height:260px;width:100%"></div>
+        </div>
+      </div>
+      <!-- END MAIN CHART -->
+
+
+      <!-- QUICK STATS (top-right cell) -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2">
+              <rect x="2"  y="3"  width="6" height="18"/>
+              <rect x="9"  y="8"  width="6" height="13"/>
+              <rect x="16" y="13" width="6" height="8"/>
+            </svg>
+            Quick Stats
+          </div>
+          <span style="font-size:10px;color:var(--muted)">AAPL</span>
+        </div>
+
+        <div class="card-body">
+          <div class="stats-grid">
+
+            <!-- Price -->
+            <div class="stat-card green glow-green">
+              <div class="stat-label">
+                Price
+                <div class="stat-icon green">💰</div>
+              </div>
+              <!-- Value updated by app.js → updateStats() -->
+              <div class="stat-val green" id="s-price">$182.52</div>
+              <div class="stat-sub">+$2.24 today</div>
+            </div>
+
+            <!-- Market Cap -->
+            <div class="stat-card blue">
+              <div class="stat-label">
+                Market Cap
+                <div class="stat-icon blue">🏛</div>
+              </div>
+              <div class="stat-val blue">$2.84T</div>
+              <div class="stat-sub">Rank #1 Global</div>
+            </div>
+
+            <!-- Volume -->
+            <div class="stat-card amber">
+              <div class="stat-label">
+                24h Volume
+                <div class="stat-icon amber">📊</div>
+              </div>
+              <div class="stat-val amber" id="s-vol">42.3M</div>
+              <div class="stat-sub">+18% vs avg</div>
+            </div>
+
+            <!-- P/E Ratio -->
+            <div class="stat-card" style="background:var(--bg3);border-color:var(--border)">
+              <div class="stat-label">
+                P/E Ratio
+                <div class="stat-icon" style="background:rgba(139,92,246,.1)">📈</div>
+              </div>
+              <div class="stat-val" style="color:var(--purple)">28.4x</div>
+              <div class="stat-sub">Sector avg: 24.1x</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <!-- END QUICK STATS -->
+
+
+      <!-- SECTOR HEATMAP (bottom-right cell) -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            </svg>
+            Sector Heat
+          </div>
+          <span style="font-size:10px;color:var(--muted)">S&amp;P 500</span>
+        </div>
+
+        <div class="card-body" style="padding:14px">
+          <!-- Cells injected by app.js → buildHeatmap() -->
+          <div class="heatmap-grid" id="heatmap"></div>
+        </div>
+      </div>
+      <!-- END SECTOR HEATMAP -->
+
+
+      <!-- NEWS FEED -->
+      <div class="card span2">
+        <div class="card-header">
+          <div class="card-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14,2 14,8 20,8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10,9 9,9 8,9"/>
+            </svg>
+            News Feed
+            <span class="badge" id="newsCount">0</span>
+          </div>
+          <div class="news-filters" id="newsFilters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="positive">Positive</button>
+            <button class="filter-btn" data-filter="negative">Negative</button>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="news-list" id="newsList">
+            <div class="news-loading">
+              <div class="loading-spinner"></div>
+              <span>Loading news...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- END NEWS FEED -->
+
+
+      <!-- SMART WATCHLIST (full-width bottom row) -->
+      <div class="card span3">
+        <div class="card-header">
+          <div class="card-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            Watchlist
+            <span class="badge">8 SYMBOLS</span>
+          </div>
+          <button class="btn" onclick="openSearchModal()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5"  x2="12" y2="19"/>
+              <line x1="5"  y1="12" x2="19" y2="12"/>
+            </svg>
+            Add Symbol
+          </button>
+        </div>
+
+        <div class="card-body" style="padding:0 18px 10px">
+          <table class="watchlist-table">
+            <thead>
+              <tr>
+                <th style="width:150px">Symbol</th>
+                <th>Last Price</th>
+                <th>Change</th>
+                <th>7D Chart</th>
+                <th>Volume</th>
+                <th>Mkt Cap</th>
+              </tr>
+            </thead>
+            <!-- Rows injected by app.js → buildWatchlist() -->
+            <tbody id="watchlistBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- END WATCHLIST -->
+
+    </div>
+    <!-- ========== END BENTO GRID ========== -->
+
+  </div>
+  <!-- =================== END MAIN ===================== -->
+
+</div>
+<!-- ===================== END APP ====================== -->
+
+
+<!-- CMD+K SEARCH MODAL -->
+<div class="modal-overlay" id="searchModal">
+  <div class="search-modal">
+
+    <div class="search-input-row">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input
+        class="search-input"
+        id="searchInput"
+        placeholder="Search stocks, crypto, ETFs..."
+        autocomplete="off"
+      />
+      <span class="kbd">ESC</span>
+    </div>
+
+    <!-- Results injected by app.js → renderSearchResults() -->
+    <div class="search-results" id="searchResults"></div>
+
+    <div class="search-footer">
+      <span class="kbd-hint"><span class="kbd">↑↓</span> navigate</span>
+      <span class="kbd-hint"><span class="kbd">↵</span> select</span>
+      <span class="kbd-hint"><span class="kbd">ESC</span> close</span>
+    </div>
+
+  </div>
+</div>
+<!-- END SEARCH MODAL -->
+
+
+<!-- JavaScript — loaded last so DOM is ready -->
+<script src="app.js"></script>
+
+</body>
+</html>
